@@ -19,6 +19,9 @@ TARGET_SCREEN_DENSITY := 420
 
 # Kernel
 TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_ASTON_DTB=y
+ifeq ($(KERNEL_LTO),none)
+TARGET_KERNEL_ADDITIONAL_FLAGS += KCFLAGS=-Wno-error=frame-larger-than
+endif
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
